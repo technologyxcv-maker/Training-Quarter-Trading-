@@ -1,0 +1,23 @@
+# Kemajuan latihan AMDX
+
+## Tahap semasa
+Tahap 2, *Faham konsep* (penilaian awal: 8/10 dalam peringkat 2, salah pada paras CISD dan padanan XAMD dengan sesi).
+
+## Kekuatan dan kelemahan (salah ikut tag, dari semua log)
+| Tag | Jumlah salah |
+|---|---|
+| cisd | 1 |
+| profile | 1 |
+
+## Log keputusan
+| Tarikh | Set | Markah | Soalan salah | Topik salah |
+|---|---|---|---|---|
+| 2026-12-13 | peringkat-2 (chat) | 8/10 | #1, #6 | cisd, profile |
+
+## Set yang dibuat
+- `topdown-1`: Top-down Daily → H1 → M5/M1 (20 soalan)
+- `candle-1`: Candle proper thinking (20 soalan)
+
+## Nota pengguna
+- Fokus: Daily → H1 → M1/M5.
+- Belajar dari phone.
