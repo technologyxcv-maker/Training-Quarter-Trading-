@@ -31,7 +31,7 @@ Ia dibina untuk dibuka dari phone, dan dikembangkan dengan Claude Code.
 | `sets/*.js` | Bank soalan (satu fail untuk setiap set) |
 | `sets/manifest.js` | Senarai set yang dimuat |
 | `tools/validate.js` | Semak format dan jawapan CISD (`node tools/validate.js`) |
-| `tools/cisd.js` | Kira paras CISD dan candle pengesahan |
+| `tools/cisd.js` | Kira level CISD dan candle confirmation |
 | `progress.md` | Rekod markah dan kelemahan |
 | `CLAUDE.md` | Arahan tutor untuk Claude Code |
 | `.claude/skills/` | Skill `soalan-baru` dan `semak-keputusan` |

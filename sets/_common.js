@@ -2,7 +2,7 @@
 // Fail ini mesti dimuat SEBELUM fail set lain (lihat manifest.js).
 window.SETS = window.SETS || [];
 var A = '#BA7517';   // Daily Open / CISD / True Open
-var B = '#378ADD';   // paras sesi (Asia High/Low, London High/Low)
+var B = '#378ADD';   // level sesi (Asia High/Low, London High/Low)
 var R = '#E24B4A';   // stop loss
 var P = '#D4537E';   // PDH / PDL / PWH / PWL / DOL
 var G = '#888780';   // garisan berlabel A/B/C/D (neutral)
