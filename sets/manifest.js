@@ -4,5 +4,6 @@ window.SET_FILES = [
   '_common.js',
   'topdown-1.js',
   'candle-1.js',
-  'cisd-2.js'
+  'cisd-2.js',
+  'profile-1.js'
 ];
