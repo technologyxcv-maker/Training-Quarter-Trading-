@@ -368,6 +368,7 @@ function renderHome(){
   $('mixBtn').onclick=function(){start('campur',shuffle(allQ()).slice(0,10),'Campur 10');};
   $('wrongBtn').onclick=function(){var w=store(WKEY)||[];var qs=allQ().filter(function(q){return w.indexOf(q.id)>=0;});if(!qs.length){toast('Tiada soalan salah yang direkod lagi.');return;}start('ulang-salah',shuffle(qs),'Ulang yang salah');};
   var SL=$('setList');SL.innerHTML='';
+  if(!BANK.length){SL.innerHTML='<div class="card"><b>Soalan gagal dimuat.</b><div style="font-size:14px;opacity:.8;margin-top:6px">Cuba refresh. Kalau masih kosong, ambil screenshot ni dan hantar kepada Claude.'+(LOADERR.length?'<br><code style="font-size:12px">'+esc(LOADERR.join(' | '))+'</code>':'')+'</div></div>';}
   BANK.forEach(function(s){var b=bestPct(s.id),m=s.soalan.filter(function(q){return S.q[q.id]&&S.q[q.id].c>0;}).length,n=s.soalan.length;
     var e=document.createElement('button');e.className='card setc';
     e.innerHTML='<div class="t"><b>'+esc(s.nama)+'</b><span class="play">'+ic('play',15)+'</span></div><div class="m"><span class="chip">'+n+' soalan</span>'+(b!==null?'<span class="chip '+(b>=.85?'acc':'gold')+'">Terbaik '+Math.round(b*100)+'%</span>':'<span class="chip">'+(m||s.soalan.some(function(q){return S.q[q.id];})?'Belum habiskan set':'Belum cuba')+'</span>')+'</div>'+bar(m/n,m===n?'var(--g1)':null)+'<div class="pl"><span>'+m+' / '+n+' dikuasai</span><span>'+esc(s.id)+'</span></div>';
@@ -517,7 +518,8 @@ function draw(S,panels,rev){S.innerHTML='';var M=window.innerWidth<560,VBW=M?470
 
 /* ---------- init ---------- */
 document.querySelectorAll('.tab').forEach(function(t){var m={latihan:['target','Latihan'],belajar:['book','Belajar'],kemajuan:['chart','Kemajuan']}[t.dataset.t];t.innerHTML=ic(m[0],22)+m[1];t.onclick=function(){go(t.dataset.t);};});
-function loadSets(files,done){var i=0;(function nx(){if(i>=files.length)return done();var s=document.createElement('script');s.src='sets/'+files[i++];s.onload=nx;s.onerror=function(){console.error('Gagal muat '+s.src);nx();};document.body.appendChild(s);})();}
+var LOADERR=[];window.addEventListener('error',function(ev){if(ev.filename&&/\/sets\//.test(ev.filename))LOADERR.push(ev.filename.split('/').pop()+': '+ev.message);});
+function loadSets(files,done){var i=0;(function nx(){if(i>=files.length)return done();var s=document.createElement('script');s.src='sets/'+files[i++];s.onload=nx;s.onerror=function(){console.error('Gagal muat '+s.src);LOADERR.push(s.src.split('/').pop());nx();};document.body.appendChild(s);})();}
 loadSets(window.SET_FILES||[],function(){
   (window.SETS||[]).forEach(function(st){st.soalan.forEach(function(q,k){q.id=st.id+'#'+(k+1);q.set=st.id;});});
   BANK=window.SETS||[];route();
