@@ -17,6 +17,8 @@ Tahap 2, *Faham konsep* (penilaian awal: 8/10 dalam peringkat 2, salah pada para
 ## Set yang dibuat
 - `topdown-1`: Top-down Daily → H1 → M5/M1 (20 soalan)
 - `candle-1`: Candle proper thinking (20 soalan)
+- `cisd-2`: CISD tepat: paras, pengesahan & kualiti (20 soalan, fokus tag `cisd`)
+- `profile-1`: Profil sesi: AMDX vs XAMD & masa (20 soalan, fokus tag `profile` dan `timing`)
 
 ## Nota pengguna
 - Fokus: Daily → H1 → M1/M5.

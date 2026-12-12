@@ -135,8 +135,8 @@ body.noTabs .tabs{display:none}
 .fbk li:before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accbg);color:var(--acctx);font-size:12px;font-weight:700;display:grid;place-items:center}
 .nl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 a.chip.link{text-decoration:none;background:var(--accbg);color:var(--acctx);padding:6px 12px;font-size:13px}
-.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--tabbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--bd);transform:translateY(110%);transition:transform .25s ease}
-.qbar.on{transform:none}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--tabbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--bd);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.qbar.on{transform:none;visibility:visible}
 .qbar .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
 .pbtn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--acc);color:var(--onacc);border:0;border-radius:16px;padding:14px 18px;font-weight:700;font-size:16px;cursor:pointer;flex:1;transition:transform .1s}
 .pbtn:active{transform:scale(.98)}
@@ -370,7 +370,7 @@ function renderHome(){
   var SL=$('setList');SL.innerHTML='';
   BANK.forEach(function(s){var b=bestPct(s.id),m=s.soalan.filter(function(q){return S.q[q.id]&&S.q[q.id].c>0;}).length,n=s.soalan.length;
     var e=document.createElement('button');e.className='card setc';
-    e.innerHTML='<div class="t"><b>'+esc(s.nama)+'</b><span class="play">'+ic('play',15)+'</span></div><div class="m"><span class="chip">'+n+' soalan</span>'+(b!==null?'<span class="chip '+(b>=.85?'acc':'gold')+'">Terbaik '+Math.round(b*100)+'%</span>':'<span class="chip">Belum cuba</span>')+'</div>'+bar(m/n,m===n?'var(--g1)':null)+'<div class="pl"><span>'+m+' / '+n+' dikuasai</span><span>'+esc(s.id)+'</span></div>';
+    e.innerHTML='<div class="t"><b>'+esc(s.nama)+'</b><span class="play">'+ic('play',15)+'</span></div><div class="m"><span class="chip">'+n+' soalan</span>'+(b!==null?'<span class="chip '+(b>=.85?'acc':'gold')+'">Terbaik '+Math.round(b*100)+'%</span>':'<span class="chip">'+(m||s.soalan.some(function(q){return S.q[q.id];})?'Belum habiskan set':'Belum cuba')+'</span>')+'</div>'+bar(m/n,m===n?'var(--g1)':null)+'<div class="pl"><span>'+m+' / '+n+' dikuasai</span><span>'+esc(s.id)+'</span></div>';
     e.onclick=function(){start(s.id,s.soalan,s.nama);};SL.appendChild(e);});
   var r=tagRows().filter(function(x){return x.n>0;}).sort(function(a,b){return a.p-b.p||b.n-a.n;}).slice(0,4);
   $('mini').innerHTML=r.length?r.map(mrow).join(''):'<div class="empty">Jawab beberapa soalan dulu. Lepas tu aku tunjuk topik mana kau kuat dan mana yang lemah.</div>';
