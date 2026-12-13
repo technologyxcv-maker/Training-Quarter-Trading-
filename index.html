@@ -178,6 +178,7 @@ body.noTabs .tabs{display:none}
 .hc{font-weight:700;color:var(--acctx);background:var(--accbg);padding:0 5px;border-radius:5px;white-space:nowrap}
 .hn,.ht{font-weight:700;font-family:var(--mono);font-size:.94em;color:var(--tx)}
 .ht{color:var(--goldtx)}
+.hk{font-weight:800;font-size:.86em;letter-spacing:.03em;color:var(--tx);background:var(--neu);border:1px solid var(--bd);padding:0 4px;border-radius:4px;white-space:nowrap}
 .nl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 a.chip.link{text-decoration:none;background:var(--accbg);color:var(--acctx);padding:6px 11px;font-size:13px;border-radius:8px}
 .qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--tabbg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}
@@ -307,6 +308,10 @@ svg text{font-family:inherit}
 .kr.t-level>i{background:var(--hl)}.kr.t-entry>i{background:var(--acc)}.kr.t-sl>i{background:var(--dn)}.kr.t-tp>i{background:var(--up)}
 .kr.t-sweep>i{background:#d4537e}.kr.t-series>i{background:repeating-linear-gradient(90deg,var(--tx3) 0 3px,transparent 3px 5px)}.kr.t-confirm>i{background:var(--acc);border-radius:50%}
 .kr.t-liq>i{background:#d4537e;border-radius:50%}
+.kr.t-mss>i{background:var(--tx2);clip-path:polygon(0 100%,50% 0,100% 100%)}.kr.t-mssc>i{background:var(--acc);border-radius:50%}
+.kr.t-fvg>i{background:#378ADD;opacity:.75}.kr.t-ce>i{background:repeating-linear-gradient(90deg,#378ADD 0 3px,transparent 3px 5px)}.kr.t-reb>i{background:#378ADD;border-radius:50%}
+.kr.t-ob>i{background:#9C6ADE;opacity:.8}.kr.t-mt>i{background:repeating-linear-gradient(90deg,#9C6ADE 0 3px,transparent 3px 5px)}
+.kr.t-fvg .kv2 b,.kr.t-ce .kv2 b{color:#5AA2EE}.kr.t-ob .kv2 b,.kr.t-mt .kv2 b{color:#B48CEB}
 .kr.t-tp .kv2 b{color:var(--up)}.kr.t-sl .kv2 b{color:var(--dn)}.kr.t-level .kv2 b{color:var(--gold)}
 .rr{display:flex;align-items:center;gap:10px;padding:9px 11px;border-top:1px solid var(--bd);background:var(--card)}
 .rr .rbar{flex:1;display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
@@ -474,7 +479,7 @@ svg text{font-family:inherit}
 var NS='http://www.w3.org/2000/svg',$=function(id){return document.getElementById(id)};
 var BANK=[],RUN=null,LAST=null,NOTA=window.NOTA||[],PREV=null,SCR={};
 var HKEY='amdx-history',WKEY='amdx-wrong',SKEY='amdx-stats',XKEY='amdx-xp',RKEY='amdx-reset',RVER='2026-12-13',GOAL=10;
-var TAGL={'bias':'Bias','dol':'DOL (draw on liquidity)','premium-discount':'Premium / discount','liquidity':'Liquidity','turtle-soup':'Turtle Soup','cisd':'CISD','entry':'Entry','sl':'Stop loss','target':'Target','invalidation':'Invalidation','timing':'Masa & sesi','profile':'Profil AMDX / XAMD','topdown':'Top-down'};
+var TAGL={'bias':'Bias','dol':'DOL (draw on liquidity)','premium-discount':'Premium / discount','liquidity':'Liquidity','turtle-soup':'Turtle Soup','cisd':'CISD','entry':'Entry','sl':'Stop loss','target':'Target','invalidation':'Invalidation','timing':'Masa & sesi','profile':'Profil AMDX / XAMD','topdown':'Top-down','mss':'MSS','fvg':'FVG & rebalance','ob':'Order block'};
 var ICP={
  flame:'<path d="M12 2.5c.7 3.2 5 5 5 10a5 5 0 0 1-10 0c0-2.3 1.1-3.9 2.3-4.8.2 1.9 1.1 2.9 2.3 2.9 0-2.9-.6-5.3.4-8.1z" fill="currentColor" stroke="none"/>',
  bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" fill="currentColor" stroke="none"/>',
@@ -839,7 +844,7 @@ function zoomBand(pn,opts,lvl,shw,h){var lo=Infinity,hi=-Infinity;pn.d.forEach(f
   var s=Math.max(0,Math.floor(shw*2/3)),l2=Infinity,h2=-Infinity;for(var k=s;k<shw;k++){l2=Math.min(l2,pn.d[k][2]);h2=Math.max(h2,pn.d[k][1]);}
   var p2=((h2-l2)*0.12)||full*0.05;return {lo:l2-p2,hi:h2+p2};}
 function zoomMax(pn,opts,shw,h){if(opts.length<2)return 1;var b1=zoomBand(pn,opts,1,shw,h),b2=zoomBand(pn,opts,2,shw,h);return (b2.hi-b2.lo)<(b1.hi-b1.lo)*0.7?2:1;}
-function panel(S,pn,y0,ph,rev,W,G,pi,rf,po,zb,zbtn){
+function panel(S,pn,y0,ph,rev,W,G,pi,rf,po,zb,zbtn,dz){
   po=po||[];
   var big=bigP(pn),tm=hasT(pn),X0=0,PW=W-G,HH=36,top=y0+HH,h=ph,TA=tm?18:0,NR=17,MONO='ui-monospace,SFMono-Regular,Menlo,monospace';
   var n=pn.d.length,cw=PW/n,shw=shwOf(pn,rev);
@@ -865,6 +870,7 @@ function panel(S,pn,y0,ph,rev,W,G,pi,rf,po,zb,zbtn){
   if(rev&&pn.rl)L=L.concat(pn.rl.map(function(x){return {p:x.p,l:x.l,c:lc(x.c)};}));
   L.forEach(function(x){vals.push(x.p);});(pn.mk||[]).forEach(function(m){vals.push(m.p);});po.forEach(function(o){vals.push(o.p);});
   // include hidden candles' range so the scale doesn't jump on reveal
+  (pn.box||[]).concat(pn.rbox||[]).concat(dz||[]).forEach(function(z){vals.push(z.top,z.bot);});
   pn.d.forEach(function(c){vals.push(c[1],c[2]);});
   var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),rg=(hi-lo)||1;lo-=rg*0.07;hi+=rg*0.07;if(pn.sess)hi+=(hi-lo)*0.09;
   if(zb){lo=zb.lo;hi=zb.hi;}
@@ -895,6 +901,15 @@ function panel(S,pn,y0,ph,rev,W,G,pi,rf,po,zb,zbtn){
     el(S,'text',{x:cm,y:top+h/2-6,'text-anchor':'middle','dominant-baseline':'central','font-size':20,'font-weight':750,fill:'var(--tx3)'},'?',g);
     if(cwid>62)el(S,'text',{x:cm,y:top+h/2+13,'text-anchor':'middle','dominant-baseline':'central','font-size':10,fill:'var(--tx3)'},'belum berlaku',g);
     occ.push({x0:cm-34,x1:cm+34,y0:top+h/2-18,y1:top+h/2+20});}
+  // zon FVG / OB: box sebelum jawab, rbox (dan zon terbitan dari check) selepas jawab; dipotong pada cut sebelum jawab
+  var ZL=[];
+  (pn.box||[]).concat(rev?(pn.rbox||[]):[]).concat(rev?(dz||[]):[]).forEach(function(z){if(!rev&&z.a>=shw)return;
+    var xa=X0+z.a*cw,xb=z.b!==undefined?X0+(z.b+1)*cw:X0+PW;if(!rev)xb=Math.min(xb,X0+shw*cw);if(xb<=xa+1)return;
+    var col=lc(z.c||'#888780'),yt=Y(z.top),yb=Y(z.bot);
+    el(S,'rect',{x:xa,y:yt,width:xb-xa,height:Math.max(1.5,yb-yt),fill:col,'fill-opacity':.15,stroke:col,'stroke-opacity':.6,'stroke-width':1},undefined,g);
+    var mv=z.mt;if(mv===undefined&&/FVG|OB/i.test(z.l)){var dc=pn.d[z.a];mv=/OB/i.test(z.l)&&dc&&dc[1]===z.top&&dc[2]===z.bot?(dc[0]+dc[3])/2:(z.top+z.bot)/2;}
+    if(mv!==undefined&&yb-yt>5){var ym=Math.round(Y(mv))+.5;el(S,'line',{x1:xa,y1:ym,x2:xb,y2:ym,stroke:col,'stroke-width':1,'stroke-dasharray':'3 3','stroke-opacity':.85},undefined,g);}
+    ZL.push({xa:xa,xb:xb,yt:yt,yb:yb,l:z.l,c:col});});
   // horizontal levels
   L.forEach(function(x){var y=Math.round(Y(x.p))+.5;el(S,'line',{x1:X0,y1:y,x2:X0+PW,y2:y,stroke:x.c,'stroke-width':1.2,'stroke-dasharray':'6 4'},undefined,g);});
   // garisan harga pilihan jawapan (A/B/C/D ikut susunan di skrin)
@@ -933,6 +948,12 @@ function panel(S,pn,y0,ph,rev,W,G,pi,rf,po,zb,zbtn){
     var bc=(best.y0+best.y1)/2;if(Math.abs(bc-it.y)>6){var ex=best.x0+wl/2,ey=bc<it.y?best.y1:best.y0;el(S,'line',{x1:ex,y1:ey,x2:ex,y2:it.y,stroke:x.c,'stroke-width':1.2});el(S,'circle',{cx:ex,cy:it.y,r:2,fill:x.c});}
     el(S,'rect',{x:best.x0,y:best.y0,width:wl,height:16,rx:4,fill:'var(--chart)','fill-opacity':.9,stroke:x.c,'stroke-width':1});
     el(S,'text',{x:best.x0+5,y:best.y0+8.5,'dominant-baseline':'central','font-size':fs,'font-weight':700,fill:x.c},x.l);});
+  // label zon: pill kecil di ruang kosong (atas zon, bawah zon, atau dalam zon)
+  ZL.forEach(function(z){var fs=9.5,w=txtW(z.l,fs)+8,best=null,ys=z.yb-z.yt>=17?[z.yt+1.5,z.yb-15.5,z.yt-15,z.yb+1]:[z.yt-15,z.yb+1,z.yt+1];
+    for(var t=0;t<ys.length&&!best;t++){var y=ys[t];if(y<top+1||y+14>top+h-1)continue;for(var xx=z.xa+2;xx+w<=Math.max(z.xa+2+w,z.xb-2);xx+=4){var b={x0:xx,x1:xx+w,y0:y,y1:y+14};if(!hit(b)){best=b;break;}}}
+    if(!best){var yy=Math.max(top+1,Math.min(top+h-15,z.yt+1));best={x0:z.xa+2,x1:z.xa+2+w,y0:yy,y1:yy+14};}
+    occ.push(best);el(S,'rect',{x:best.x0,y:best.y0,width:w,height:14,rx:3,fill:z.c,'fill-opacity':.9});
+    el(S,'text',{x:best.x0+4,y:best.y0+7.5,'dominant-baseline':'central','font-size':fs,'font-weight':750,fill:'#fff'},z.l);});
   // price scale
   el(S,'line',{x1:X0+PW+.5,y1:top,x2:X0+PW+.5,y2:top+h+TA,stroke:'var(--grid2)','stroke-width':1});
   var arrow=function(y){return y<top+1?'▲':y>top+h-1?'▼':'';};
@@ -1023,10 +1044,11 @@ function draw(S,panels,rev,rf,ox){var C=CH[S.id];if(C)(C.geo||[]).forEach(hideX)
   var zi=-1;for(var i=np-1;i>=0;i--)if(OP[i].length){zi=i;break;}if(zi<0)zi=np-1;
   var zmax=zoomMax(panels[zi],OP[zi],shwOf(panels[zi],rev),ph);if(zl>zmax)zl=0;
   rf=rf||{n:[],t:[]};rf.np=np;rf.codes=panels.map(function(p){return tfCode(p.tf);});
+  var SU=(ox&&ox.q&&ox.st==='rev')?setupOf(ox.q):null;
   panels.forEach(function(pn,i){var zb=(i===zi&&zl)?zoomBand(pn,OP[i],zl,shwOf(pn,rev),ph):null;
-    var r=panel(S,pn,y,ph,rev,W,G,i,rf,OP[i],zb,i===zi?{lvl:zl,max:zmax}:null);geo.push(r.geo);y+=r.hgt;Object.keys(r.ol).forEach(function(L){ol[L]=(ol[L]||[]).concat(r.ol[L]);});});
+    var r=panel(S,pn,y,ph,rev,W,G,i,rf,OP[i],zb,i===zi?{lvl:zl,max:zmax}:null,SU?SU.zones.filter(function(z){return z.pi===i;}):null);geo.push(r.geo);y+=r.hgt;Object.keys(r.ol).forEach(function(L){ol[L]=(ol[L]||[]).concat(r.ol[L]);});});
   var H=Math.ceil(y);S.setAttribute('viewBox','0 0 '+W+' '+H);var keepSel=(C&&C.p===panels)?C.sel:null;
-  CH[S.id]={p:panels,rev:rev,geo:geo,W:W,H:H,rf:rf,ox:ox,zl:zl,ol:ol,sel:keepSel,setup:(ox&&ox.q&&ox.st==='rev')?setupOf(ox.q):null};
+  CH[S.id]={p:panels,rev:rev,geo:geo,W:W,H:H,rf:rf,ox:ox,zl:zl,ol:ol,sel:keepSel,setup:SU};
   drawPos(S);drawSel(S);
   bindOptHover(S.id);
   var drag=false;
@@ -1043,13 +1065,25 @@ function draw(S,panels,rev,rf,ox){var C=CH[S.id];if(C)(C.geo||[]).forEach(hideX)
 }
 document.addEventListener('pointerdown',function(ev){if(!(ev.target.closest&&ev.target.closest('.chartc>svg')))hideCross();},true);
 var RZ,LW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===LW)return;LW=window.innerWidth;clearTimeout(RZ);RZ=setTimeout(function(){Object.keys(CH).forEach(function(id){var S=$(id);if(S&&S.getBoundingClientRect().width)draw(S,CH[id].p,CH[id].rev,CH[id].rf,CH[id].ox);});},150);});
-function hlx(t){return esc(t).replace(/(\b[Cc]andle\s+(?:\d{1,2}:\d{2}(?:\s*[–-]\s*\d{1,2}:\d{2})?|\d+(?:\s*[–-]\s*\d+)?))|(\b\d{1,2}:\d{2}\b)|(\b\d+\.\d+\b|\b\d{2,}\b)/g,function(m,c,tm,num){return c?'<b class="hc">'+c+'</b>':tm?'<span class="ht">'+tm+'</span>':'<span class="hn">'+num+'</span>';});}
+function hlx(t){return esc(t).replace(/(\b[Cc]andle\s+(?:\d{1,2}:\d{2}(?:\s*[–-]\s*\d{1,2}:\d{2})?|\d+(?:\s*[–-]\s*\d+)?))|(\b(?:FVG|OB|CE|MSS|BOS)\b)|(\b\d{1,2}:\d{2}\b)|(\b\d+\.\d+\b|\b\d{2,}\b)/g,function(m,c,tk,tm,num){return c?'<b class="hc">'+c+'</b>':tk?'<span class="hk">'+tk+'</span>':tm?'<span class="ht">'+tm+'</span>':'<span class="hn">'+num+'</span>';});}
 
 /* ---------- infografik jawapan ---------- */
 // logik sama dengan tools/cisd.js: level = open candle pertama siri terakhir sebelum (atau pada) candle sweep; confirm = body close melepasi level
 function cisdCalc(d,dir,sweepNo){var inS=dir==='bull'?function(c){return c[3]<c[0];}:function(c){return c[3]>c[0];};
   var j=sweepNo-1;while(j>=0&&!inS(d[j]))j--;if(j<0)return null;var s=j;while(s-1>=0&&inS(d[s-1]))s--;var lv=d[s][0],k=j+1;
   while(k<d.length&&!(dir==='bull'?d[k][3]>lv:d[k][3]<lv))k++;return {s:s,j:j,level:lv,k:k<d.length?k:-1};}
+// logik sama dengan tools/smc.js: swing (3 candle), MSS, FVG + CE + rebalance, order block
+function r2(x){return Math.round(x*100)/100;}
+function swingsOf(d,upto){var hi=[],lo=[],last=Math.min(upto===undefined?d.length-1:upto,d.length-1);for(var i=1;i<last;i++){if(d[i][1]>d[i-1][1]&&d[i][1]>d[i+1][1])hi.push(i);if(d[i][2]<d[i-1][2]&&d[i][2]<d[i+1][2])lo.push(i);}return {hi:hi,lo:lo};}
+function mssCalc(d,dir,sweepNo){var s=sweepNo-1,sw=swingsOf(d,s),L=dir==='bull'?sw.hi:sw.lo;if(!L.length)return null;var j=L[L.length-1],lv=dir==='bull'?d[j][1]:d[j][2],k=s+1;
+  while(k<d.length&&!(dir==='bull'?d[k][3]>lv:d[k][3]<lv))k++;return {j:j,level:lv,k:k<d.length?k:-1};}
+function fvgList(d){var out=[];for(var b=1;b<d.length-1;b++){var a=d[b-1],c=d[b+1],dir=null,top,bot;
+  if(a[1]<c[2]){dir='bull';bot=a[1];top=c[2];}else if(a[2]>c[1]){dir='bear';top=a[2];bot=c[1];}if(!dir)continue;
+  var ce=r2((top+bot)/2),reb=null,ceN=null,fail=null;for(var k=b+2;k<d.length;k++){var x=d[k];
+    if(reb===null&&(dir==='bull'?x[2]<=top:x[1]>=bot))reb=k+1;if(ceN===null&&(dir==='bull'?x[2]<=ce:x[1]>=ce))ceN=k+1;if(fail===null&&(dir==='bull'?x[3]<bot:x[3]>top))fail=k+1;}
+  out.push({dir:dir,candleNo:b+1,top:r2(top),bot:r2(bot),ce:ce,rebalanceNo:reb,ceNo:ceN,failNo:fail});}return out;}
+function obCalc(d,dir,confirmNo){var k=confirmNo-2;while(k>=0&&!(dir==='bull'?d[k][3]<d[k][0]:d[k][3]>d[k][0]))k--;if(k<0)return null;var c=d[k];return {k:k,top:c[1],bot:c[2],mt:r2((c[0]+c[3])/2)};}
+var ZC={fvg:'#378ADD',ob:'#9C6ADE'};
 function f2(v){return (Math.round(v*100)/100).toFixed(2);}
 function rng(a,b){var o=[];for(var i=a;i<=b;i++)o.push(i);return o;}
 // harga pertama selepas label (contohnya "SL 2641.50", "TP1 high blok 07:30 2896.35"); once = label mesti muncul sekali sahaja
@@ -1059,12 +1093,13 @@ function numAfter(t,src,once){t=String(t||'');var all=t.match(new RegExp(src,'gi
 function allPrice(q){return q.o.every(function(t){return optPrice(t)!==null;});}
 function lastAsk(q){var s=String(q.q).split(/[.!]\s+/);return s[s.length-1]||'';}
 // Ringkasan setup: semua nilai diambil dari data soalan (check, mk, rl/lines) atau label harga yang jelas dalam jawapan betul / soalan
-function setupOf(q){var P=q.p,np=P.length,ck=(q.check||[]).slice(-1)[0],pi=-1,i;
+function setupOf(q){var P=q.p,np=P.length,ck=(q.check||[]).filter(function(c){return !c.t;}).slice(-1)[0],SC=(q.check||[]).filter(function(c){return c.t&&P[c.panel-1];}),pi=-1,i;
   if(ck&&P[ck.panel-1])pi=ck.panel-1;
+  if(pi<0&&SC.length)pi=SC[SC.length-1].panel-1;
   if(pi<0)for(i=np-1;i>=0;i--)if((P[i].mk||[]).length){pi=i;break;}
   if(pi<0)for(i=np-1;i>=0;i--)if((P[i].rl||[]).concat(P[i].lines||[]).some(function(l){return /^(SL|Stop loss|TP|Entry|Level CISD)/i.test(l.l);})){pi=i;break;}
   if(pi<0)pi=np-1;
-  var pn=P[pi],rows=[],S={pi:pi,rows:rows,dir:ck?ck.dir:null,pn:pn},corr=String(q.o[q.a]),qt=String(q.q),ask=lastAsk(q),AP=allPrice(q),cp=optPrice(corr);
+  var pn=P[pi],rows=[],S={pi:pi,rows:rows,dir:ck?ck.dir:(SC.filter(function(c){return c.dir;})[0]||{}).dir||null,pn:pn,zones:[]},corr=String(q.o[q.a]),qt=String(q.q),ask=lastAsk(q),AP=allPrice(q),cp=optPrice(corr);
   var at=function(k){return 'candle '+(k+1)+(hasT(pn)?' · '+ctime(pn,k):'');};
   var c=ck?cisdCalc(pn.d,ck.dir,ck.sweep):null;
   if(c){var sw=pn.d[ck.sweep-1],bull=ck.dir==='bull';
@@ -1073,6 +1108,21 @@ function setupOf(q){var P=q.p,np=P.length,ck=(q.check||[]).slice(-1)[0],pi=-1,i;
     rows.push({t:'level',n:'Level CISD',v:f2(c.level),s:'open candle '+(c.s+1),p:c.level});
     if(c.k>=0)rows.push({t:'confirm',n:'Confirm',v:'candle '+(c.k+1),s:(hasT(pn)?ctime(pn,c.k)+' · ':'')+'close '+f2(pn.d[c.k][3]),ks:[c.k]});
     S.level=c.level;S.ck=c.k;}
+  SC.forEach(function(sc){var p2=P[sc.panel-1],i2=sc.panel-1,tf=i2!==pi&&np>1?' ('+(tfCode(p2.tf)||p2.tf)+')':'',bull=sc.dir==='bull',
+      at2=function(k){return 'candle '+(k+1)+(hasT(p2)?' · '+ctime(p2,k):'');},noR=!(p2.rbox&&p2.rbox.length);
+    if(sc.t==='mss'){var m=mssCalc(p2.d,sc.dir,sc.sweep);if(!m)return;
+      rows.push({t:'mss',n:'Swing di-break'+tf,v:f2(m.level),s:at2(m.j)+(bull?' · swing high':' · swing low'),ks:[m.j],p:m.level});
+      if(m.k>=0){rows.push({t:'mssc',n:'MSS '+(bull?'bullish':'bearish')+' confirm'+tf,v:'candle '+(m.k+1),s:(hasT(p2)?ctime(p2,m.k)+' · ':'')+'close '+f2(p2.d[m.k][3]),ks:[m.k]});
+        if(i2===pi&&S.ck===undefined)S.ck=m.k;}}
+    else if(sc.t==='fvg'){var f=fvgList(p2.d).filter(function(x){return x.candleNo===sc.candle;})[0];if(!f)return;
+      rows.push({t:'fvg',n:'FVG '+(f.dir==='bull'?'bullish':'bearish')+tf,v:f2(f.bot)+'–'+f2(f.top),s:'candle tengah '+at2(f.candleNo-1).slice(7)});
+      rows.push({t:'ce',n:'CE (50% FVG)',v:f2(f.ce),s:f.ceNo?'disentuh '+at2(f.ceNo-1):'belum disentuh',p:f.ce});
+      rows.push({t:'reb',n:'Rebalance',v:f.rebalanceNo?'candle '+f.rebalanceNo:'belum',s:f.rebalanceNo?(hasT(p2)?ctime(p2,f.rebalanceNo-1)+' · ':'')+'masuk FVG':'',ks:f.rebalanceNo?[f.rebalanceNo-1]:undefined});
+      if(noR)S.zones.push({pi:i2,a:f.candleNo-2,b:f.rebalanceNo?f.rebalanceNo-1:undefined,top:f.top,bot:f.bot,l:'FVG',c:ZC.fvg,mt:f.ce});}
+    else if(sc.t==='ob'){var o=obCalc(p2.d,sc.dir,sc.confirm);if(!o)return;
+      rows.push({t:'ob',n:'Order block '+(bull?'bullish':'bearish')+tf,v:f2(o.bot)+'–'+f2(o.top),s:at2(o.k)+(bull?' · candle merah terakhir':' · candle hijau terakhir'),ks:[o.k]});
+      rows.push({t:'mt',n:'Mean threshold',v:f2(o.mt),s:'50% body OB',p:o.mt});
+      if(noR)S.zones.push({pi:i2,a:o.k,top:o.top,bot:o.bot,l:'OB',c:ZC.ob,mt:o.mt});}});
   var Ls=(pn.rl||[]).concat(pn.lines||[]);
   if(!c)Ls.forEach(function(l){if(/^Level CISD/i.test(l.l)&&S.level===undefined){S.level=l.p;rows.push({t:'level',n:'Level CISD',v:f2(l.p),s:'',p:l.p});}});
   // entry
