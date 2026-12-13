@@ -30,6 +30,7 @@ Aktif (sejak 2026-12-13, set mencabar XAUUSD):
 - `xau-cisd`: XAUUSD: CISD & entry di chart penuh (20 soalan)
 - `xau-topdown`: XAUUSD: Top-down Daily → H1 → M5 tanpa bantuan (20 soalan)
 - `xau-profil`: XAUUSD: Profil sesi, masa & liquidity (20 soalan)
+- `xau-ujian`: Ujian Tahap 3: XAUUSD gabungan penuh (20 soalan, buka dalam Mod Ujian). Lulus > 85% di sini + 2 set lain = syarat Tahap 3.
 
 Diganti pada 2026-12-13 (masih ada dalam sejarah git): `topdown-1`, `candle-1`, `cisd-2`, `profile-1`, `mata-1`.
 Reset dalam app pada tarikh sama: senarai salah dan statistik topik dikosongkan; XP/level, streak dan sejarah kekal.
