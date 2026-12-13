@@ -6,5 +6,6 @@ window.SET_FILES = [
   'xau-cisd.js',
   'xau-topdown.js',
   'xau-profil.js',
-  'xau-ujian.js'
+  'xau-ujian.js',
+  'xau-smc.js'
 ];
