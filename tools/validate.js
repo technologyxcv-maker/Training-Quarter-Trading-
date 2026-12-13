@@ -3,8 +3,9 @@
 // Keluar dengan kod 1 kalau ada ralat.
 const { loadSets } = require('./load');
 const { cisd } = require('./cisd');
+const smc = require('./smc');
 
-const TAGS = ['bias', 'dol', 'premium-discount', 'liquidity', 'turtle-soup', 'cisd', 'entry', 'sl',
+const TAGS = ['mss', 'fvg', 'ob', 'bias', 'dol', 'premium-discount', 'liquidity', 'turtle-soup', 'cisd', 'entry', 'sl',
   'target', 'invalidation', 'timing', 'profile', 'topdown'];
 const errors = [];
 const warns = [];
@@ -51,12 +52,46 @@ sets.forEach((st) => {
       if (pn.hl !== undefined && (pn.hl < 0 || pn.hl >= n)) err(pid, 'hl di luar range (0-based)');
       (pn.mk || []).forEach((m) => { if (m.k < 0 || m.k >= n) err(pid, 'penanda ' + m.l + ' di luar range'); });
       (pn.sess || []).forEach((s) => { if (s[0] < 0 || s[1] > n || s[0] >= s[1]) err(pid, 'sess ' + s[2] + ' di luar range'); });
+      (pn.box || []).concat(pn.rbox || []).forEach((bx) => {
+        if (!Number.isInteger(bx.a) || bx.a < 0 || bx.a >= n) err(pid, 'kotak ' + (bx.l || '') + ': a di luar range');
+        if (bx.b !== undefined && (!Number.isInteger(bx.b) || bx.b < bx.a || bx.b >= n)) err(pid, 'kotak ' + (bx.l || '') + ': b di luar range');
+        if (typeof bx.top !== 'number' || typeof bx.bot !== 'number' || bx.top <= bx.bot) err(pid, 'kotak ' + (bx.l || '') + ': top mesti lebih tinggi daripada bot');
+        if (!bx.l || !bx.c) err(pid, 'kotak tak lengkap (perlu l dan c)');
+      });
       (pn.lines || []).concat(pn.rl || []).forEach((L) => { if (typeof L.p !== 'number' || !L.l || !L.c) err(pid, 'garisan tak lengkap'); });
       // Semakan CISD automatik: q.check = [{panel, dir, sweep, paras, sahkan}]
     });
     (q.check || []).forEach((ck) => {
       const pn = q.p[ck.panel - 1];
       if (!pn) { err(id, 'check: panel tak wujud'); return; }
+      const eq = (a, b) => Math.abs(a - b) < 0.005;
+      if (ck.t === 'mss') { // {t:'mss', panel, dir, sweep, level, confirm}
+        const m = smc.mss(pn.d, ck.dir, ck.sweep);
+        if (m.error) { err(id, 'check MSS: ' + m.error); return; }
+        if (ck.swing !== undefined && m.swingNo !== ck.swing) err(id, 'check MSS: candle swing sebenar ' + m.swingNo + ', soalan kata ' + ck.swing);
+        if (ck.level !== undefined && !eq(m.level, ck.level)) err(id, 'check MSS: level sebenar ' + m.level + ', soalan kata ' + ck.level);
+        if (ck.confirm !== undefined && m.confirmNo !== ck.confirm) err(id, 'check MSS: candle confirm sebenar ' + m.confirmNo + ', soalan kata ' + ck.confirm);
+        return;
+      }
+      if (ck.t === 'fvg') { // {t:'fvg', panel, candle, dir, top, bot, ce, rebalance}
+        const f = smc.fvgs(pn.d).find((x) => x.candleNo === ck.candle);
+        if (!f) { err(id, 'check FVG: tiada FVG dengan candle tengah ' + ck.candle); return; }
+        if (ck.dir && f.dir !== ck.dir) err(id, 'check FVG: arah sebenar ' + f.dir + ', soalan kata ' + ck.dir);
+        if (ck.top !== undefined && !eq(f.top, ck.top)) err(id, 'check FVG: top sebenar ' + f.top + ', soalan kata ' + ck.top);
+        if (ck.bot !== undefined && !eq(f.bot, ck.bot)) err(id, 'check FVG: bot sebenar ' + f.bot + ', soalan kata ' + ck.bot);
+        if (ck.ce !== undefined && !eq(f.ce, ck.ce)) err(id, 'check FVG: CE sebenar ' + f.ce + ', soalan kata ' + ck.ce);
+        if (ck.rebalance !== undefined && f.rebalanceNo !== ck.rebalance) err(id, 'check FVG: candle rebalance sebenar ' + f.rebalanceNo + ', soalan kata ' + ck.rebalance);
+        return;
+      }
+      if (ck.t === 'ob') { // {t:'ob', panel, dir, confirm, candle, top, bot, mt}
+        const o = smc.ob(pn.d, ck.dir, ck.confirm);
+        if (o.error) { err(id, 'check OB: ' + o.error); return; }
+        if (ck.candle !== undefined && o.candleNo !== ck.candle) err(id, 'check OB: candle sebenar ' + o.candleNo + ', soalan kata ' + ck.candle);
+        if (ck.top !== undefined && !eq(o.top, ck.top)) err(id, 'check OB: top sebenar ' + o.top + ', soalan kata ' + ck.top);
+        if (ck.bot !== undefined && !eq(o.bot, ck.bot)) err(id, 'check OB: bot sebenar ' + o.bot + ', soalan kata ' + ck.bot);
+        if (ck.mt !== undefined && !eq(o.mt, ck.mt)) err(id, 'check OB: mean threshold sebenar ' + o.mt + ', soalan kata ' + ck.mt);
+        return;
+      }
       const r = cisd(pn.d, ck.dir, ck.sweep);
       if (r.error) { err(id, 'check CISD: ' + r.error); return; }
       if (ck.paras !== undefined && r.level !== ck.paras) err(id, 'check CISD: level sebenar ' + r.level + ', soalan kata ' + ck.paras);
