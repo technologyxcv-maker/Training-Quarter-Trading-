@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Kira paras CISD dan candle pengesahan secara automatik.
-// Peraturan: paras CISD = OPEN candle pertama dalam siri candle TERAKHIR yang searah
-// dengan pergerakan sebelum pusing (siri merah untuk CISD bullish, siri hijau untuk CISD bearish).
-// CISD disahkan bila BODY (close) candle tutup melepasi paras tu. Wick tak dikira.
+// Kira level CISD dan candle confirmation secara automatik.
+// Peraturan: level CISD = OPEN candle pertama dalam siri candle TERAKHIR yang searah
+// dengan pergerakan sebelum reversal (siri merah untuk CISD bullish, siri hijau untuk CISD bearish).
+// CISD confirm bila BODY candle close melepasi level tu. Wick tak dikira.
+// Output: level -> isi dalam check.paras, confirmNo -> isi dalam check.sahkan.
 //
 // Guna:
 //   node tools/cisd.js candle-1#1 1 bull 6
@@ -26,9 +27,9 @@ function cisd(d, dir, sweepNo) {
   while (k < d.length && !(dir === 'bull' ? d[k][3] > level : d[k][3] < level)) k++;
   return {
     siri: 'candle ' + (s + 1) + '–' + (j + 1),
-    paras: level,
-    sahkan: k < d.length ? 'candle ' + (k + 1) : 'belum disahkan dalam data',
-    sahkanNo: k < d.length ? k + 1 : null,
+    level: level,
+    confirm: k < d.length ? 'candle ' + (k + 1) : 'belum confirm dalam data',
+    confirmNo: k < d.length ? k + 1 : null,
     seriesStartNo: s + 1,
   };
 }

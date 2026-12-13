@@ -15,7 +15,7 @@ Argumen (pilihan): bilangan soalan (lalai 20), dan fokus topik atau timeframe. C
 2. **Rancang dulu, tulis kemudian.** Buat jadual ringkas untuk setiap soalan: keputusan yang diuji, timeframe/panel, arah (bull/bear), perangkap, dan jawapan. Kalau pengguna tak beri fokus, berat kepada tag yang paling lemah dalam `progress.md` (lebih kurang 60%), dan baki untuk ulangkaji campuran.
 3. **Bina data candle** untuk setiap soalan:
    - 5–20 candle setiap panel, dan nilai yang konsisten antara panel (contohnya range M5 berada dalam candle H1 yang di-zoom).
-   - Untuk CISD, jalankan `node tools/cisd.js '<json candle>' bull|bear <candleSweep>`, kemudian tulis jawapan dan `check` mengikut hasil tu. Jangan kira dengan kepala.
+   - Untuk CISD, jalankan `node tools/cisd.js '<json candle>' bull|bear <candleSweep>`, kemudian tulis jawapan dan `check` mengikut hasil tu (`level` → `paras`, `confirmNo` → `sahkan`). Jangan kira dengan kepala.
 4. **Tulis fail** `sets/<id>.js` dengan id baru (contohnya `fokus-cisd-2`, `topdown-2`). Ikut format dalam `CLAUDE.md`, dan bungkus dalam `(function(){ ... })();`.
 5. **Tambah** nama fail ke hujung `sets/manifest.js`.
 6. **Semak**: `node tools/validate.js` mesti 0 ralat. Baiki dan ulang sampai lulus.

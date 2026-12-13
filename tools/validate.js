@@ -25,7 +25,7 @@ sets.forEach((st) => {
     const id = st.id + '#' + (i + 1);
     if (!q.q || typeof q.q !== 'string') err(id, 'tiada teks soalan (q)');
     if (!Array.isArray(q.o) || q.o.length < 2 || q.o.length > 4) err(id, 'pilihan (o) mesti 2–4');
-    if (!Number.isInteger(q.a) || q.a < 0 || q.a >= (q.o || []).length) err(id, 'jawapan (a) di luar julat');
+    if (!Number.isInteger(q.a) || q.a < 0 || q.a >= (q.o || []).length) err(id, 'jawapan (a) di luar range');
     if (!Array.isArray(q.h) || !q.h.length) err(id, 'tiada petunjuk berfikir (h)');
     if (!Array.isArray(q.e) || q.e.length < 2) err(id, 'langkah berfikir (e) mesti sekurang-kurangnya 2');
     if (!Array.isArray(q.tag) || !q.tag.length) err(id, 'tiada tag');
@@ -44,10 +44,10 @@ sets.forEach((st) => {
         if (o === cl) warn(pid, 'candle ' + (k + 1) + ' doji (open = close): warna kabur untuk soalan CISD');
       });
       const n = pn.d.length;
-      if (pn.cut !== undefined && (pn.cut < 1 || pn.cut > n)) err(pid, 'cut di luar julat');
-      if (pn.hl !== undefined && (pn.hl < 0 || pn.hl >= n)) err(pid, 'hl di luar julat (0-based)');
-      (pn.mk || []).forEach((m) => { if (m.k < 0 || m.k >= n) err(pid, 'penanda ' + m.l + ' di luar julat'); });
-      (pn.sess || []).forEach((s) => { if (s[0] < 0 || s[1] > n || s[0] >= s[1]) err(pid, 'sess ' + s[2] + ' di luar julat'); });
+      if (pn.cut !== undefined && (pn.cut < 1 || pn.cut > n)) err(pid, 'cut di luar range');
+      if (pn.hl !== undefined && (pn.hl < 0 || pn.hl >= n)) err(pid, 'hl di luar range (0-based)');
+      (pn.mk || []).forEach((m) => { if (m.k < 0 || m.k >= n) err(pid, 'penanda ' + m.l + ' di luar range'); });
+      (pn.sess || []).forEach((s) => { if (s[0] < 0 || s[1] > n || s[0] >= s[1]) err(pid, 'sess ' + s[2] + ' di luar range'); });
       (pn.lines || []).concat(pn.rl || []).forEach((L) => { if (typeof L.p !== 'number' || !L.l || !L.c) err(pid, 'garisan tak lengkap'); });
       // Semakan CISD automatik: q.check = [{panel, dir, sweep, paras, sahkan}]
     });
@@ -56,8 +56,8 @@ sets.forEach((st) => {
       if (!pn) { err(id, 'check: panel tak wujud'); return; }
       const r = cisd(pn.d, ck.dir, ck.sweep);
       if (r.error) { err(id, 'check CISD: ' + r.error); return; }
-      if (ck.paras !== undefined && r.paras !== ck.paras) err(id, 'check CISD: paras sebenar ' + r.paras + ', soalan kata ' + ck.paras);
-      if (ck.sahkan !== undefined && r.sahkanNo !== ck.sahkan) err(id, 'check CISD: candle pengesahan sebenar ' + r.sahkanNo + ', soalan kata ' + ck.sahkan);
+      if (ck.paras !== undefined && r.level !== ck.paras) err(id, 'check CISD: level sebenar ' + r.level + ', soalan kata ' + ck.paras);
+      if (ck.sahkan !== undefined && r.confirmNo !== ck.sahkan) err(id, 'check CISD: candle confirmation sebenar ' + r.confirmNo + ', soalan kata ' + ck.sahkan);
     });
   });
 });
