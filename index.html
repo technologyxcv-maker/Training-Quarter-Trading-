@@ -805,17 +805,19 @@ function panel(S,pn,y0,ph,rev,W,G,pi,rf){
     for(var k3=0;k3<n;k3+=step){var tx3=X0+k3*cw+cw/2;el(S,'text',{x:Math.max(16,Math.min(tx3,PW-16)),y:ty0+11,'text-anchor':'middle','dominant-baseline':'central','font-size':10,fill:'var(--tx3)','font-family':MONO},ctime(pn,k3));}}
   // candle-number ruler
   var ny=ty0+TA;el(S,'line',{x1:X0,y1:ny+.5,x2:X0+PW,y2:ny+.5,stroke:'var(--grid2)','stroke-width':1});
-  var every=cw>=15?1:cw>=8?2:5,RS={},pri=[];
+  var every=cw>=15?1:cw>=8?2:5,RS={};
   // nombor candle yang disebut dalam soalan/penerangan sentiasa ditunjuk (tak dedahkan jawapan)
   if(rf){(rf.n||[]).forEach(function(x){if(x>=1&&x<=n)RS[x-1]=1;});if(tm)(rf.t||[]).forEach(function(t){for(var k=0;k<n;k++)if(ctime(pn,k)===t)RS[k]=1;});}
-  Object.keys(RS).forEach(function(k){pri.push(+k);});if(rev&&pn.hl!==undefined&&pn.hl<n)pri.push(pn.hl);
-  var gap=Math.ceil(17/cw);
-  function near(k){return pri.some(function(r){return r!==k&&Math.abs(r-k)<gap;});}
-  pn.d.forEach(function(c,k){var cx=X0+k*cw+cw/2,on=rev&&pn.hl===k,ref=!!RS[k],reg=every===1||(every===2?k%2===0:(k===0||(k+1)%every===0));
-    var show=on||ref||(reg&&(every===1||!near(k)));if(!show)return;
-    var lx=Math.max(9,Math.min(cx,X0+PW-9));
-    if(on)el(S,'rect',{x:lx-10,y:ny+2,width:20,height:14,rx:3,fill:'var(--hl)'});else if(ref)el(S,'rect',{x:lx-10,y:ny+2,width:20,height:14,rx:3,fill:'var(--accbg)'});
-    el(S,'text',{x:lx,y:ny+9.5,'text-anchor':'middle','dominant-baseline':'central','font-size':cw<11?9:10,'font-weight':on||ref?800:500,fill:on?'#131722':ref?'var(--acctx)':'var(--tx3)','font-family':MONO},String(k+1));});
+  // letak label ikut keutamaan (hl > disebut > biasa) supaya tak bertindih
+  var cand=[];if(rev&&pn.hl!==undefined&&pn.hl<n)cand.push({k:pn.hl,t:0});
+  Object.keys(RS).map(Number).sort(function(a,b){return a-b;}).forEach(function(k){if(!(rev&&pn.hl===k))cand.push({k:k,t:1});});
+  for(var kk=0;kk<n;kk++){var reg=every===1||(every===2?kk%2===0:(kk===0||(kk+1)%every===0));if(reg&&!RS[kk]&&!(rev&&pn.hl===kk))cand.push({k:kk,t:2});}
+  var placed=[],minPx=every===1?0:15;
+  cand.forEach(function(c){var x=X0+c.k*cw+cw/2;if(placed.some(function(p){return Math.abs(p.x-x)<minPx+(p.t<2||c.t<2?3:0);}))return;placed.push({k:c.k,t:c.t,x:x});});
+  var lbw=every===1?Math.min(20,Math.max(14,cw-1)):20;
+  placed.forEach(function(c){var lx=Math.max(9,Math.min(c.x,X0+PW-9)),on=c.t===0,ref=c.t===1;
+    if(on||ref)el(S,'rect',{x:lx-lbw/2,y:ny+2,width:lbw,height:14,rx:3,fill:on?'var(--hl)':'var(--accbg)'});
+    el(S,'text',{x:lx,y:ny+9.5,'text-anchor':'middle','dominant-baseline':'central','font-size':cw<11?9:10,'font-weight':on||ref?800:500,fill:on?'#131722':ref?'var(--acctx)':'var(--tx3)','font-family':MONO},String(c.k+1));});
   // crosshair layer (hidden until touched)
   var xg=el(S,'g',{style:'display:none','pointer-events':'none'});
   var vl=el(S,'line',{y1:top,y2:top+h+TA,stroke:'var(--cross)','stroke-width':1,'stroke-dasharray':'4 3'},undefined,xg);
