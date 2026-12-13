@@ -35,7 +35,10 @@ sets.forEach((st) => {
     q.p.forEach((pn, pi) => {
       const pid = id + ' panel ' + (pi + 1);
       if (!Array.isArray(pn.d) || pn.d.length < 3) { err(pid, 'sekurang-kurangnya 3 candle'); return; }
-      if (pn.d.length > 24) warn(pid, 'lebih 24 candle, susah dibaca di phone');
+      if (pn.d.length > 48) warn(pid, 'lebih 48 candle, susah dibaca di phone');
+      if (pn.t0 !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(pn.t0)) err(pid, 't0 mesti format HH:MM (masa New York)');
+      if (pn.m !== undefined && !(Number.isInteger(pn.m) && pn.m > 0)) err(pid, 'm (minit setiap candle) mesti nombor bulat');
+      if (pn.sym !== undefined && typeof pn.sym !== 'string') err(pid, 'sym mesti teks');
       pn.d.forEach((c, k) => {
         if (!Array.isArray(c) || c.length !== 4 || c.some((v) => typeof v !== 'number')) { err(pid, 'candle ' + (k + 1) + ' bukan [o,h,l,c]'); return; }
         const [o, h, l, cl] = c;

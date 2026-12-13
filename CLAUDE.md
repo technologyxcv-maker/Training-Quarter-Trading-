@@ -43,7 +43,8 @@ Nama medan data `check` (`paras`, `sahkan`) kekal macam asal sebab dibaca oleh `
   check: [{panel:1, dir:'bull', sweep:6, paras:51, sahkan:8}], // WAJIB untuk soalan CISD
   one: true,                          // pilihan satu lajur (untuk pilihan panjang)
   p: [                                // 1–3 panel, atas ke bawah (contohnya Daily, kemudian H1, kemudian M5)
-    { tf:'H1', d:[[o,h,l,c], ...],    // 5–20 candle; high >= body, low <= body; elak doji
+    { tf:'H1', d:[[o,h,l,c], ...],    // 5–48 candle; high >= body, low <= body; elak doji
+      sym:'XAUUSD', t0:'00:00', m:60, // pilihan: simbol, masa NY candle pertama, minit setiap candle (paksi masa)
       sess:[[0,6,'Asia'],[6,12,'London']], // [mula, tamat, label], indeks candle
       lines:[{p:48.8, l:'Asia Low', c:B}], // ditunjuk sebelum jawab
       rl:[{p:46.7, l:'Level CISD', c:A}],  // ditunjuk SELEPAS jawab sahaja
@@ -59,6 +60,12 @@ Nama medan data `check` (`paras`, `sahkan`) kekal macam asal sebab dibaca oleh `
   e: ['langkah 1', 'langkah 2', 'langkah 3']    // langkah berfikir, dirujuk ikut nombor candle
 }
 ```
+
+## Set mencabar (XAUUSD, mula 2026-12-13)
+- Harga ikut skala XAUUSD (contohnya 2648.35, 2 titik perpuluhan). Gerakan candle munasabah ikut timeframe (M1 ~0.5–3, M5 ~1–6, M15 ~2–10, H1 ~4–20, Daily ~15–60).
+- Chart lebih panjang macam chart sebenar (20–45 candle), dengan `sym`, `t0` dan `m` supaya paksi masa betul.
+- Kurangkan bantuan: jangan lukis semua level sebelum jawab; pengguna kena cari sendiri high/low sesi, siri CISD dan pool.
+- Soalan gabung beberapa konsep (contohnya lokasi + masa + CISD), dan pilihan jawapan dalam harga tepat.
 
 ## Peraturan kualiti soalan
 1. Setiap soalan MESTI ada chart candle, dan jawapannya boleh dibuktikan dari chart tu.
