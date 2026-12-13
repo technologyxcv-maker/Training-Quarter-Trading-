@@ -41,7 +41,7 @@ window.NOTA = [
   'D (Distribution): real move, ke arah bertentangan dengan sweep.',
   'X: continuation atau reversal selepas D.',
   'Q1 sideways = AMDX. Jadi Q2 ialah M.'],
- silap:'Masuk trade masa M sebab nampak macam breakout. M ialah fasa tipu: tunggu sweep selesai dan CISD confirm.',
+ silap:'Masuk trade masa M sebab nampak macam breakout. M ialah fasa manipulation: tunggu sweep selesai dan CISD confirm.',
  cap:'Asia range (A), London sweep Asia Low (M), NY AM naik (D), NY PM sambung perlahan (X).',
  p:[{tf:'M90 · contoh hari bullish', d:DAY, sess:[[0,4,'A · Asia'],[4,8,'M · London'],[8,12,'D · NY AM'],[12,16,'X · NY PM']],
    lines:[{p:51.5,l:'Asia High',c:B},{p:49,l:'Asia Low',c:B}], hl:5}]},

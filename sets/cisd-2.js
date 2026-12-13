@@ -11,7 +11,7 @@ o:['Open candle 2 (60)','Open candle 5 (56.4)','Open candle 6 (54)','High candle
 h:['Siri merah TERAKHIR bermula di mana? Satu candle hijau, walaupun kecil, memutuskan siri.','Lihat warna candle 4 betul-betul.'],
 e:['Candle 2 dan 3 merah, tapi candle 4 hijau (open 56, close 56.4). Candle kecil ni memutuskan siri.','Siri merah terakhir = candle 5–6. Level CISD = open candle 5 = 56.4.','Candle 7 close 54.6, masih bawah level. Belum valid.','Candle 8 close 57.2, melepasi 56.4, jadi CISD confirm. Kalau guna open candle 2 (60), confirmation datang terlalu lewat.']},
 
-// 2. Pengesahan: wick break, body tidak (bear)
+// 2. Confirmation: wick break, body tidak (bear)
 {check:[{panel:1,dir:'bear',sweep:4,paras:48,sahkan:7}],tag:['cisd'],
 p:[{tf:'M5 · NY AM',d:[[50,50.5,47.5,48],[48,50,47.8,49.6],[49.6,52,49.2,51.6],[51.6,54.6,51.4,52.4],[52.4,52.6,47.6,48.6],[48.6,50.2,48.2,49.8],[49.8,50,46.5,47],[47,47.4,44.5,45]],
 lines:[{p:53.8,l:'London High',c:B}],rl:[{p:48,l:'Level CISD',c:A}],hl:6}],

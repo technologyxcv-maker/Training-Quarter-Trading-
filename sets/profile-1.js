@@ -108,7 +108,7 @@ e:['Daily bearish: urutan O → H → L → C. Selepas open, harga biasanya naik
 q:'Bias weekly bearish. Isnin range. Selasa break PWH dan CLOSE di atasnya, dan Rabu close lebih tinggi lagi. Adakah Selasa M (high minggu), jadi patut sell?',
 o:['Ya. Selasa sweep PWH, jadi Turtle Soup. Sell','Belum. Body close DI LUAR PWH dan bertahan: itu breakout, bukan sweep. Jangan sell buta','Ya. Dalam AMDX Selasa = M, close tak penting','Sell Rabu, sebab harga dah sangat premium'],a:1,
 h:['Di mana body Selasa close berbanding PWH?','Apa beza Turtle Soup dengan breakout?'],
-e:['Turtle Soup perlukan BODY close balik ke dalam range. Selasa close 61.2, di atas PWH (60).','Rabu close 63, lebih tinggi lagi: level yang ditembus bertahan. Itu breakout sebenar.','"Isnin A → Selasa M" cuma jangkaan. Bila chart tak confirm (tiada reclaim, tiada CISD), bukti menang.','Selepas jawab: Khamis sambung naik ke 65. Sell pada Selasa atau Rabu akan kena stop loss.']},
+e:['Turtle Soup perlukan BODY close balik ke dalam range. Selasa close 61.2, di atas PWH (60).','Rabu close 63, lebih tinggi lagi: level yang di-break bertahan. Itu breakout sebenar.','"Isnin A → Selasa M" cuma jangkaan. Bila chart tak confirm (tiada reclaim, tiada CISD), bukti menang.','Selepas jawab: Khamis sambung naik ke 65. Sell pada Selasa atau Rabu akan kena stop loss.']},
 // 9
 {tag:['profile','timing'],p:[{tf:'M30 · NY AM',d:[[50,51.3,49.8,51.1],[51.1,52.4,50.9,52.2],[52.2,53.5,52,53.3],[53.3,54.4,52.9,53.6],[53.6,54.5,53,53.2],[53.2,54.3,53.1,54],[54,55.6,53.8,54.3],[54.3,56,54,54.4],[54.4,54.9,52.6,52.9],[52.9,53.2,51,51.3],[51.3,51.7,49.8,50.1],[50.1,50.6,49.3,49.6]],sess:NYS,cut:6,lines:[{p:54.5,l:'07:30 High',c:B}],hl:7}],
 q:'Bias bearish, NY AM (M30). Blok 06:00 naik trending, blok 07:30 range. Blok mana dijangka jadi M (manipulation naik sebelum turun)?',
@@ -126,7 +126,7 @@ e:['Candle hijau terakhir sebelum harga turun ke low ialah candle 2.','Siri mera
 q:'Bias bearish. Asia dan London (candle 1–8) kedua-duanya range dalam range yang sama, tanpa sweep. Bila M paling mungkin berlaku?',
 o:['NY AM: London masih range (A), dan quarter selepas A ialah M','Sekarang: London dah jadi M, jadi D bermula','NY PM: AMDX ikut sesi tetap, jadi M tetap selepas D','Esok: hari ini tiada M langsung'],a:0,
 h:['London ada sweep Asia High atau Asia Low?','Kalau London masih range, fasa A dah tamat belum?'],
-e:['London (candle 5–8) kekal antara 54.1 dan 56. Tiada high atau low Asia disapu: London bukan M.','Cara mudah: cari A. Quarter terakhir yang masih range ialah London, jadi London = A. Quarter selepas A = M.','Jadi M dijangka dalam NY AM. Bias bearish: manipulation naik atas Range High (56).','Selepas jawab: candle 9–10 sweep ke 57.6, candle 11 close 54 balik dalam range, dan NY PM (D) turun ke 49.4.']},
+e:['London (candle 5–8) kekal antara 54.1 dan 56. Tiada high atau low Asia di-sweep: London bukan M.','Cara mudah: cari A. Quarter terakhir yang masih range ialah London, jadi London = A. Quarter selepas A = M.','Jadi M dijangka dalam NY AM. Bias bearish: manipulation naik atas Range High (56).','Selepas jawab: candle 9–10 sweep ke 57.6, candle 11 close 54 balik dalam range, dan NY PM (D) turun ke 49.4.']},
 // 12
 {tag:['timing','target'],one:true,p:[{tf:'M90 (satu hari)',d:D12,sess:DS,cut:15,lines:[{p:58,l:'PDH',c:P},{p:49.3,l:'Asia Low',c:B}],hl:11}],
 q:'Bias bullish. Pukul 15:00 (candle 15), harga naik semula selepas turun sedikit dalam NY PM. Kau nampak CISD bullish di M5. Patut buy?',
