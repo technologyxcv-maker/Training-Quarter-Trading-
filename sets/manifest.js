@@ -1,10 +1,9 @@
 // Senarai fail set soalan, ikut urutan. _common.js MESTI kekal yang pertama.
 // Bila tambah set baru: letak fail dalam folder sets/, kemudian tambah namanya di hujung senarai ini.
+// 2026-12-13: set lama (topdown-1, candle-1, cisd-2, profile-1, mata-1) diganti dengan set XAUUSD yang lebih mencabar.
 window.SET_FILES = [
   '_common.js',
-  'topdown-1.js',
-  'candle-1.js',
-  'cisd-2.js',
-  'profile-1.js',
-  'mata-1.js'
+  'xau-cisd.js',
+  'xau-topdown.js',
+  'xau-profil.js'
 ];

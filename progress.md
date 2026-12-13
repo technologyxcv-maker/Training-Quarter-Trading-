@@ -26,11 +26,16 @@ Corak kelemahan utama: semua 5 salah CISD ialah soalan "siri terakhir bermula di
 | 2026-12-13 | ulang-salah | 5/5 | - | - |
 
 ## Set yang dibuat
-- `topdown-1`: Top-down Daily → H1 → M5/M1 (20 soalan)
-- `candle-1`: Candle proper thinking (20 soalan)
-- `cisd-2`: CISD tepat: paras, pengesahan & kualiti (20 soalan, fokus tag `cisd`)
-- `profile-1`: Profil sesi: AMDX vs XAMD & masa (20 soalan, fokus tag `profile` dan `timing`)
+Aktif (sejak 2026-12-13, set mencabar XAUUSD):
+- `xau-cisd`: XAUUSD: CISD & entry di chart penuh (20 soalan)
+- `xau-topdown`: XAUUSD: Top-down Daily → H1 → M5 tanpa bantuan (20 soalan)
+- `xau-profil`: XAUUSD: Profil sesi, masa & liquidity (20 soalan)
+
+Diganti pada 2026-12-13 (masih ada dalam sejarah git): `topdown-1`, `candle-1`, `cisd-2`, `profile-1`, `mata-1`.
+Reset dalam app pada tarikh sama: senarai salah dan statistik topik dikosongkan; XP/level, streak dan sejarah kekal.
 
 ## Nota pengguna
 - Fokus: Daily → H1 → M1/M5.
 - Belajar dari phone.
+- Pasaran pilihan untuk soalan: XAUUSD (gold).
+- Mahu soalan yang mencabar, chart macam platform sebenar, dan istilah trader dalam bahasa Inggeris.

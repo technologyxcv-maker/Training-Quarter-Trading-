@@ -691,7 +691,7 @@ function draw(S,panels,rev){var C=CH[S.id];if(C)(C.geo||[]).forEach(hideX);S.inn
 }
 document.addEventListener('pointerdown',function(ev){if(!(ev.target.closest&&ev.target.closest('.chartc>svg')))hideCross();},true);
 var RZ,LW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===LW)return;LW=window.innerWidth;clearTimeout(RZ);RZ=setTimeout(function(){Object.keys(CH).forEach(function(id){var S=$(id);if(S&&S.getBoundingClientRect().width)draw(S,CH[id].p,CH[id].rev);});},150);});
-function hlx(t){return esc(t).replace(/(\b[Cc]andle\s+\d+(?:\s*[–-]\s*\d+)?)|(\b\d{1,2}:\d{2}\b)|(\b\d+\.\d+\b|\b\d{2,}\b)/g,function(m,c,tm,num){return c?'<b class="hc">'+c+'</b>':tm?'<span class="ht">'+tm+'</span>':'<span class="hn">'+num+'</span>';});}
+function hlx(t){return esc(t).replace(/(\b[Cc]andle\s+(?:\d{1,2}:\d{2}(?:\s*[–-]\s*\d{1,2}:\d{2})?|\d+(?:\s*[–-]\s*\d+)?))|(\b\d{1,2}:\d{2}\b)|(\b\d+\.\d+\b|\b\d{2,}\b)/g,function(m,c,tm,num){return c?'<b class="hc">'+c+'</b>':tm?'<span class="ht">'+tm+'</span>':'<span class="hn">'+num+'</span>';});}
 
 /* ---------- init ---------- */
 document.querySelectorAll('.tab').forEach(function(t){var m={latihan:['candles','Latihan'],belajar:['book','Belajar'],kemajuan:['chart','Akaun']}[t.dataset.t];t.innerHTML='<span class="ti">'+ic(m[0],20)+'</span>'+m[1];t.onclick=function(){go(t.dataset.t);};});
